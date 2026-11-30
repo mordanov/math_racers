@@ -18,11 +18,12 @@ correct) instead of the numeric input field. Tiers 3–6 are unchanged.
 ### `generateAnswerChoices(problem: Problem): number[]` (`frontend/src/engine/math/`)
 
 - Returns 4 unique, non-negative integers, one of which is `problem.answer`.
-- Distractors are taken from `answer ± 1..3`, excluding negatives and duplicates.
-  When `answer` is small (e.g. 0 or 1), the remaining candidates are taken from above
-  the answer so that there are always 3 distractors.
-- Picking and shuffling use `createRng(problem.seed)`, so the same problem always
-  produces the same choices (no reshuffling on re-render).
+- Distractors are 3 values picked from `answer ± 1..3`, excluding negatives. The
+  `+1..+3` side always exists, so there are always at least 3 candidates.
+- Picking and shuffling use `createRng` seeded from `problem.seed` mixed with the
+  operation and operands. All problems in a set share `problem.seed`, so seeding
+  from it alone would put the correct answer in the same slot every time. The same
+  problem always produces the same choices (no reshuffling on re-render).
 
 ### `RaceScreenPage`
 
