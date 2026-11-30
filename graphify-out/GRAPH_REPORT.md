@@ -1,16 +1,16 @@
-# Graph Report - math-racers  (2026-10-12)
+# Graph Report - math-racers  (2026-11-30)
 
 ## Corpus Check
-- 288 files · ~114,920 words
+- 290 files · ~115,579 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2913 nodes · 3889 edges · 384 communities (200 shown, 184 thin omitted)
+- 2923 nodes · 3913 edges · 390 communities (199 shown, 191 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 285 edges (avg confidence: 0.74)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d9d0f77f`
+- Built from commit: `cc13b960`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -96,28 +96,34 @@
 - [[_COMMUNITY_Community 128|Community 128]]
 - [[_COMMUNITY_Community 129|Community 129]]
 - [[_COMMUNITY_Community 130|Community 130]]
+- [[_COMMUNITY_Community 131|Community 131]]
 - [[_COMMUNITY_Community 132|Community 132]]
 - [[_COMMUNITY_Community 133|Community 133]]
 - [[_COMMUNITY_Community 134|Community 134]]
 - [[_COMMUNITY_Community 135|Community 135]]
 - [[_COMMUNITY_Community 136|Community 136]]
 - [[_COMMUNITY_Community 137|Community 137]]
+- [[_COMMUNITY_Community 138|Community 138]]
 - [[_COMMUNITY_Community 139|Community 139]]
+- [[_COMMUNITY_Community 140|Community 140]]
 - [[_COMMUNITY_Community 141|Community 141]]
 - [[_COMMUNITY_Community 142|Community 142]]
+- [[_COMMUNITY_Community 143|Community 143]]
 - [[_COMMUNITY_Community 144|Community 144]]
 - [[_COMMUNITY_Community 145|Community 145]]
 - [[_COMMUNITY_Community 146|Community 146]]
 - [[_COMMUNITY_Community 147|Community 147]]
 - [[_COMMUNITY_Community 148|Community 148]]
 - [[_COMMUNITY_Community 149|Community 149]]
+- [[_COMMUNITY_Community 150|Community 150]]
+- [[_COMMUNITY_Community 151|Community 151]]
 - [[_COMMUNITY_Community 152|Community 152]]
 - [[_COMMUNITY_Community 153|Community 153]]
 - [[_COMMUNITY_Community 154|Community 154]]
 - [[_COMMUNITY_Community 155|Community 155]]
 - [[_COMMUNITY_Community 156|Community 156]]
+- [[_COMMUNITY_Community 157|Community 157]]
 - [[_COMMUNITY_Community 158|Community 158]]
-- [[_COMMUNITY_Community 159|Community 159]]
 - [[_COMMUNITY_Community 160|Community 160]]
 - [[_COMMUNITY_Community 161|Community 161]]
 - [[_COMMUNITY_Community 162|Community 162]]
@@ -379,10 +385,10 @@
 - **SDD sprint ledgers** — s1, s2, s3 [INFERRED 0.80]
 - **Creative documentation set** — gdd, art, prompt, econ [INFERRED 0.75]
 
-## Communities (384 total, 184 thin omitted)
+## Communities (390 total, 191 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (11): SubmitRaceResultUseCase, TierConfig, Operation, Problem, ProblemSet, RaceDomainService, RaceRepository, SQLAlchemyRaceRepository (+3 more)
 
 ### Community 1 - "Community 1"
@@ -390,12 +396,12 @@ Cohesion: 0.15
 Nodes (17): Account, AccountRole, ApprovalStatus, RefreshToken, PlayerAchievement, Base, ChildProfile, Base (+9 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.10
-Nodes (14): RegisterAccountUseCase, Exception, ConflictError, DomainError, LastAdministratorError, NotFoundError, An invariant was violated or input failed domain-level validation., Base class for all domain errors.      Carries an error_code used by the HTTP er (+6 more)
+Cohesion: 0.12
+Nodes (13): Exception, ConflictError, DomainError, LastAdministratorError, NotFoundError, An invariant was violated or input failed domain-level validation., Base class for all domain errors.      Carries an error_code used by the HTTP er, The requested entity does not exist. (+5 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.20
-Nodes (8): b64url, HEADER, { mockSetAuthToken }, { mockSetAuthToken, mockSetActiveChildId }, PAYLOAD, payloadObj, TestConsumer(), user
+Cohesion: 0.14
+Nodes (10): AuthProvider(), b64url, HEADER, { mockSetAuthToken }, { mockSetAuthToken, mockSetActiveChildId }, PAYLOAD, payloadObj, TestConsumer() (+2 more)
 
 ### Community 5 - "Community 5"
 Cohesion: 0.05
@@ -410,16 +416,12 @@ Cohesion: 0.06
 Nodes (34): ADR-001 Foundation Architecture, Clean Architecture / DDD / bounded contexts / event-driven, ADR-002 Backend Architecture, FastAPI backend with layered architecture, ADR-003 AI Architecture, AI pipeline: orchestrator, prompt builder, provider abstraction, prompt versioning, ADR-004 Frontend Architecture, React/TypeScript frontend: pages, features, engine layers (+26 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.07
-Nodes (14): AchievementDef, get_by_key(), AchievementDomainService, _count_races(), _pred_first_race(), _to_response(), AchievementRepository, SQLAlchemyAchievementRepository (+6 more)
+Cohesion: 0.10
+Nodes (12): AchievementDef, get_by_key(), AchievementDomainService, _to_response(), AchievementRepository, SQLAlchemyAchievementRepository, AchievementListResponse, AchievementResponse (+4 more)
 
 ### Community 9 - "Community 9"
-Cohesion: 0.28
-Nodes (3): Championship, ChampionshipRace, SQLAlchemyChampionshipRepository
-
-### Community 10 - "Community 10"
-Cohesion: 0.11
-Nodes (4): AvatarStats, PlayerStats, RaceSession, SQLAlchemyStatisticsRepository
+Cohesion: 0.22
+Nodes (7): Championship, ChampionshipRace, SQLAlchemyChampionshipRepository, create_championship(), get_championship(), record_championship_race(), _service()
 
 ### Community 11 - "Community 11"
 Cohesion: 0.10
@@ -427,18 +429,18 @@ Nodes (18): baseStyle, Button(), ButtonProps, btn, onClick, playSfx, { rerender 
 
 ### Community 12 - "Community 12"
 Cohesion: 0.16
-Nodes (8): ManageChildProfilesUseCase, SQLAlchemyChildProfileRepository, assign_legacy_data(), create_child_profile(), delete_child_profile(), export_child_data(), list_child_profiles(), list_unassigned_legacy_data()
+Nodes (10): ManageChildProfilesUseCase, SQLAlchemyChildProfileRepository, PermissionError, Authenticated but insufficient permissions — HTTP 403., assign_legacy_data(), create_child_profile(), delete_child_profile(), export_child_data() (+2 more)
 
 ### Community 13 - "Community 13"
-Cohesion: 0.10
-Nodes (14): getBadgeUrl(), KNOWN_BADGE_IDS, activeChampionship, user, ResultsRouteState, SyncStatus, createChampionship(), recordChampionshipRace() (+6 more)
+Cohesion: 0.08
+Nodes (21): getBadgeUrl(), KNOWN_BADGE_IDS, Species, inst, paths, { result }, species, unique (+13 more)
 
 ### Community 14 - "Community 14"
-Cohesion: 0.19
-Nodes (11): clampTier(), selectTier(), config, expected, TIER_CONFIGS, Problem, ProblemSet, Tier (+3 more)
+Cohesion: 0.12
+Nodes (24): choiceSeed(), generateAnswerChoices(), shuffle(), choices, slots, clampTier(), selectTier(), compute() (+16 more)
 
 ### Community 15 - "Community 15"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (4): Avatar, AvatarPortrait, GenerationJob, SQLAlchemyAvatarRepository
 
 ### Community 16 - "Community 16"
@@ -446,24 +448,24 @@ Cohesion: 0.38
 Nodes (6): get_active_child_profile(), get_child_profile(), get_child_profile_dependency(), Validate profile exists and belongs to the authenticated account.     Administra, FastAPI dependency: resolves and validates child profile ownership., Resolve the active child from the shared API header.
 
 ### Community 17 - "Community 17"
-Cohesion: 0.18
-Nodes (15): createAvatar(), deleteAvatar(), listAvatarCatalog(), listAvatars(), patchAvatar(), regeneratePortrait(), AvatarCatalogItem, AvatarCreationResponse (+7 more)
+Cohesion: 0.12
+Nodes (23): deleteAvatar(), listAvatars(), patchAvatar(), regeneratePortrait(), AvatarCatalogItem, AvatarCreationResponse, AvatarDetail, AvatarListItem (+15 more)
 
 ### Community 18 - "Community 18"
-Cohesion: 0.06
-Nodes (28): AMBIENCE_FILES, applause, cheer, inst, { result }, { unmount }, useAmbienceManager(), activeState() (+20 more)
+Cohesion: 0.08
+Nodes (23): activeState(), baseState, { container }, easyProblem, EngineReturn, forceComplete, group, hasTransition (+15 more)
 
 ### Community 19 - "Community 19"
 Cohesion: 0.09
-Nodes (22): AchievementToast(), Props, NotificationToast(), NotificationToastProps, onClose, { unmount }, user, typeColor (+14 more)
+Nodes (20): AchievementToast(), Props, NotificationToast(), NotificationToastProps, onClose, { unmount }, user, typeColor (+12 more)
 
 ### Community 20 - "Community 20"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowImportingTsExtensions, isolatedModules, jsx, lib, module, moduleResolution, noEmit (+10 more)
 
 ### Community 21 - "Community 21"
-Cohesion: 0.13
-Nodes (12): pollGenerationJob(), ACCESSORIES_OPTIONS, AvatarCreatorPage(), CLOTHES_COLORS, EYE_COLORS, FUR_COLORS, HAIRSTYLES, SPECIES (+4 more)
+Cohesion: 0.11
+Nodes (16): createAvatar(), pollGenerationJob(), { result }, useOffline(), ACCESSORIES_OPTIONS, AvatarCreatorPage(), CLOTHES_COLORS, EYE_COLORS (+8 more)
 
 ### Community 22 - "Community 22"
 Cohesion: 0.13
@@ -474,16 +476,16 @@ Cohesion: 0.12
 Nodes (16): env, browser, es2022, extends, ignorePatterns, parser, parserOptions, ecmaVersion (+8 more)
 
 ### Community 24 - "Community 24"
-Cohesion: 0.11
-Nodes (15): AuthContext, AuthState, JwtPayload, ChildProfileListResponse, createChildProfile(), fetchChildProfiles(), Account, ChildProfile (+7 more)
+Cohesion: 0.08
+Nodes (24): AuthContext, AuthState, JwtPayload, useAuth(), ChildProfileListResponse, createChildProfile(), fetchChildProfiles(), RequireAuth() (+16 more)
 
 ### Community 25 - "Community 25"
-Cohesion: 0.20
-Nodes (16): SyncState, pending, summary, cacheChildData(), deleteCachedChildData(), getCachedChildData(), listPendingTrainingResults(), openDatabase() (+8 more)
+Cohesion: 0.26
+Nodes (13): SyncState, cacheChildData(), deleteCachedChildData(), getCachedChildData(), listPendingTrainingResults(), openDatabase(), PendingTrainingResult, queueTrainingResult() (+5 more)
 
 ### Community 26 - "Community 26"
-Cohesion: 0.10
-Nodes (17): Species, VoiceEmotion, buildParticipants(), FALLBACK_AVATARS, OP_SYMBOL, RaceScreenPage(), RaceScreenRouteState, calls (+9 more)
+Cohesion: 0.17
+Nodes (10): AchievementListResponse, PlayerAchievementListResponse, Achievement, PlayerAchievement, postRaceSummary(), RaceAnswerResult, RaceSummaryResult, submitRaceAnswer() (+2 more)
 
 ### Community 27 - "Community 27"
 Cohesion: 0.13
@@ -494,72 +496,68 @@ Cohesion: 0.29
 Nodes (11): _backoff_seconds(), _call_image_api(), _call_llm(), _generate_thumbnails(), _llm_user_prompt(), Return seconds to sleep before the next attempt. attempt_just_failed is 1-indexe, Return seconds to sleep before the next attempt. attempt_just_failed is 1-indexe, _run_pipeline() (+3 more)
 
 ### Community 29 - "Community 29"
-Cohesion: 0.18
-Nodes (8): DuelConfig, BALANCED, PERSONALITIES, SLOW_STARTER, SPEEDSTER, STEADY, UNPREDICTABLE, ParticipantConfig
+Cohesion: 0.14
+Nodes (13): buildParticipants(), FALLBACK_AVATARS, OP_SYMBOL, RaceScreenPage(), RaceScreenRouteState, DuelConfig, BALANCED, PERSONALITIES (+5 more)
 
 ### Community 30 - "Community 30"
-Cohesion: 0.29
-Nodes (6): clearIntervalSpy, pending, published, { result }, second, setIntervalSpy
+Cohesion: 0.16
+Nodes (14): assignLegacyData(), deleteChildProfile(), exportChildData(), LegacyRecord, LegacyRecordAssignment, LegacyRecordType, listLegacyData(), fmtPct() (+6 more)
 
 ### Community 31 - "Community 31"
-Cohesion: 0.15
-Nodes (5): SQLAlchemyAccountRepository, ApproveAccountUseCase, approve_account(), list_accounts(), reject_account()
+Cohesion: 0.18
+Nodes (4): ApproveAccountUseCase, ListAccountsUseCase, approve_account(), list_accounts()
 
 ### Community 32 - "Community 32"
-Cohesion: 0.09
-Nodes (27): useAuth(), RequireAuth(), RequireChildProfile(), RequireParent(), useAvatarGallery(), LoadingSpinner(), LoadingSpinnerProps, el (+19 more)
+Cohesion: 0.16
+Nodes (12): MusicTrack, readMuted(), readVolume(), inst, { result }, TRACK_FILES, useAudioManager(), HomePage() (+4 more)
 
 ### Community 33 - "Community 33"
-Cohesion: 0.18
-Nodes (3): SQLAlchemyRefreshTokenRepository, LogoutUseCase, logout()
+Cohesion: 0.21
+Nodes (5): SQLAlchemyRefreshTokenRepository, TokenResponse, login(), logout(), refresh_tokens()
 
 ### Community 34 - "Community 34"
 Cohesion: 0.20
 Nodes (4): LoginUseCase, BaseSettings, Config, Environment
 
 ### Community 35 - "Community 35"
-Cohesion: 0.25
-Nodes (4): _seed_default_admin(), get_engine(), get_session(), _get_session_factory()
+Cohesion: 0.22
+Nodes (5): create_app(), _seed_default_admin(), get_engine(), get_session(), _get_session_factory()
 
 ### Community 36 - "Community 36"
-Cohesion: 0.22
-Nodes (7): create_app(), Recursively redact sensitive keys from a dict up to depth 5., Emit JSON log entries with all required fields., Configure the root logger with structured JSON output., _redact(), setup_logging(), StructuredFormatter
+Cohesion: 0.24
+Nodes (6): Recursively redact sensitive keys from a dict up to depth 5., Emit JSON log entries with all required fields., Configure the root logger with structured JSON output., _redact(), setup_logging(), StructuredFormatter
 
 ### Community 37 - "Community 37"
 Cohesion: 0.15
 Nodes (15): authPost(), login(), logout(), refreshToken(), register(), mockPost, [url], [url, opts] (+7 more)
 
 ### Community 38 - "Community 38"
-Cohesion: 0.33
-Nodes (5): inst, paths, { result }, species, unique
+Cohesion: 0.19
+Nodes (9): ChampionshipPage(), activeChampionship, user, ChampionshipState, createChampionship(), getChampionship(), recordChampionshipRace(), RecordRaceParticipant (+1 more)
 
 ### Community 39 - "Community 39"
-Cohesion: 0.13
-Nodes (18): config, engine, hidden, { result }, state, trainingConfig, useRaceEngine(), calculateMovement() (+10 more)
+Cohesion: 0.09
+Nodes (27): config, engine, hidden, { result }, state, trainingConfig, useRaceEngine(), pending (+19 more)
 
 ### Community 40 - "Community 40"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (17): _compute(), generate_problem_set(), _is_duplicate(), _pick_operands(), _pick_operation(), _random_int(), create_rng(), Mulberry32 PRNG — Python port of the TypeScript implementation.      Applies a 3 (+9 more)
 
 ### Community 41 - "Community 41"
-Cohesion: 0.12
-Nodes (15): AvatarCard(), AvatarCardProps, manageBtnStyle, menuItemStyle, menuStyle, starBtnStyle, ConfirmDialog(), ConfirmDialogProps (+7 more)
+Cohesion: 0.13
+Nodes (19): AvatarCard(), AvatarCardProps, manageBtnStyle, menuItemStyle, menuStyle, starBtnStyle, useAvatarGallery(), ConfirmDialog() (+11 more)
 
 ### Community 42 - "Community 42"
 Cohesion: 0.18
 Nodes (7): KEYS, SettingsPage(), dispatchEvent, slider, toggle, isValidProblemTimeLimitSeconds(), readProblemTimeLimitSeconds()
 
 ### Community 43 - "Community 43"
-Cohesion: 0.23
-Nodes (11): image_model_version(), OpenAIAvatarGenerationProvider, type, get_config(), _check_database(), _check_redis(), _check_storage(), _get_db_engine() (+3 more)
+Cohesion: 0.18
+Nodes (8): image_model_version(), OpenAIAvatarGenerationProvider, check(), Health probe for the worker container.  Checks Redis connectivity. Exits 0 if he, type, get_config(), Re-enqueue pending jobs from job_audit that are older than the threshold.      C, recover_pending_jobs()
 
 ### Community 44 - "Community 44"
 Cohesion: 0.01
 Nodes (328): 10.10 Mathematics Achievements, 10.11 Collection Achievements, 10.12 Exploration Achievements, 10.13 Improvement Achievements, 10.14 Fun Achievements, 10.15 Hidden Achievements, 10.17 Badge Design, 10.18 Player Profile (+320 more)
-
-### Community 46 - "Community 46"
-Cohesion: 0.50
-Nodes (3): mockPlayMusic, mockStopMusic, { unmount }
 
 ### Community 47 - "Community 47"
 Cohesion: 0.20
@@ -578,8 +576,8 @@ Cohesion: 0.02
 Nodes (87): 10. Feature Boundaries, 11. Change Scope, 12. Architectural Compliance, 13. Source of Behaviour, 14. Build Order, 17. Code Reviews, 18. AI-Assisted Development, 19. Quality Gates (+79 more)
 
 ### Community 52 - "Community 52"
-Cohesion: 0.40
-Nodes (4): AvatarListItem, pending, published, user
+Cohesion: 0.22
+Nodes (7): AMBIENCE_FILES, applause, cheer, inst, { result }, { unmount }, useAmbienceManager()
 
 ### Community 53 - "Community 53"
 Cohesion: 0.23
@@ -613,9 +611,13 @@ Nodes (24): AI Configuration, AI Orchestrator, AI Responsibilities, Architecture
 Cohesion: 0.67
 Nodes (3): build_character_prompt(), Build a deterministic image generation prompt from avatar metadata.      attempt, VersionedPrompt
 
+### Community 62 - "Community 62"
+Cohesion: 0.28
+Nodes (5): root, routeConfig, router, { mockAuthState, mockLogout }, user
+
 ### Community 63 - "Community 63"
-Cohesion: 0.14
-Nodes (14): compute(), generateProblemSet(), isDuplicate(), pickOperands(), pickOperation(), randomInt(), createRng(), supportsDivisionRange() (+6 more)
+Cohesion: 0.22
+Nodes (6): btn, maxOperand, playSfx, published, state, user
 
 ### Community 113 - "Community 113"
 Cohesion: 0.07
@@ -634,28 +636,32 @@ Cohesion: 0.09
 Nodes (21): Architecture Decision Record, Authentication, Background Jobs, Caching, Configuration, Deployment, Design Goals, Feature Flags (+13 more)
 
 ### Community 117 - "Community 117"
-Cohesion: 0.08
-Nodes (31): assignLegacyData(), deleteChildProfile(), exportChildData(), LegacyRecord, LegacyRecordAssignment, LegacyRecordType, listLegacyData(), Translate (+23 more)
+Cohesion: 0.13
+Nodes (18): Translate, translateAvatarSpecies(), translateLegacyRecordType(), translateOperation(), translateRaceMode(), fmtPct(), StatisticsPage(), mockHistory (+10 more)
 
 ### Community 118 - "Community 118"
-Cohesion: 0.08
-Nodes (28): AuthProvider(), languageNames, LanguageSwitcher(), selector, user, catalogs, en, es (+20 more)
+Cohesion: 0.10
+Nodes (22): selector, user, catalogs, en, es, isLocale(), Locale, resolveLocale() (+14 more)
 
 ### Community 119 - "Community 119"
 Cohesion: 0.38
 Nodes (12): _check_access(), export_my_csv(), get_avatar_statistics(), get_history(), get_my_history(), get_my_personal_records(), get_my_statistics(), get_my_weekly_summary() (+4 more)
+
+### Community 120 - "Community 120"
+Cohesion: 0.12
+Nodes (4): AvatarStats, PlayerStats, RaceSession, StatisticsRepository
 
 ### Community 121 - "Community 121"
 Cohesion: 0.12
 Nodes (16): API Independence, Architecture Decision Record, Code Quality, Deterministic Gameplay, Documentation, Error Handling Philosophy, Framework Independence, Goals (+8 more)
 
 ### Community 122 - "Community 122"
-Cohesion: 0.08
-Nodes (24): { result }, useOffline(), Operation, CachedChildData, CachedTrainingSession, MODES, OPERATIONS, RaceSetupPage() (+16 more)
+Cohesion: 0.13
+Nodes (16): listAvatarCatalog(), Operation, CachedChildData, CachedTrainingSession, MODES, OPERATIONS, SetupRouteState, createRaceSession() (+8 more)
 
 ### Community 123 - "Community 123"
-Cohesion: 0.17
-Nodes (11): AvatarDomainService, _enqueue_job(), _portrait_summary(), _to_detail(), _to_list_item(), AvatarDetailResponse, get_account_repository(), get_current_account() (+3 more)
+Cohesion: 0.24
+Nodes (6): AvatarDomainService, _enqueue_job(), _portrait_summary(), _to_detail(), _to_list_item(), AvatarDetailResponse
 
 ### Community 125 - "Community 125"
 Cohesion: 0.14
@@ -665,17 +671,17 @@ Nodes (13): code:bash (cd frontend), code:bash (cd frontend && npm test), code:b
 Cohesion: 0.15
 Nodes (10): code:python ("""Unit tests — GenerationJob model includes retry states.""), code:bash (cd frontend && npx tsc --noEmit), code:bash (git add backend/app/avatars/models.py \), code:bash (cd backend && python -m pytest tests/unit/avatars/test_job_r), code:bash (cd backend && python -m pytest tests/unit/avatars/test_job_r), code:python ("""add retrying and permanent_failure states to generation_j), code:typescript (export type JobStatus =), code:typescript (export type JobStatus =) (+2 more)
 
-### Community 127 - "Community 127"
-Cohesion: 0.16
-Nodes (5): AchievementListResponse, PlayerAchievementListResponse, Achievement, PlayerAchievement, APIClient
-
 ### Community 128 - "Community 128"
 Cohesion: 0.17
 Nodes (11): code:typescript (// frontend/src/pages/ChildProfileSelectPage.test.tsx), code:typescript (// frontend/src/pages/ChildProfileSelectPage.tsx), code:typescript (// frontend/src/router.tsx), code:typescript (// frontend/src/main.tsx), code:typescript (// Modify frontend/src/router.test.tsx to mock AuthContext), code:bash (git add frontend/src/pages/ChildProfileSelectPage.tsx fronte), Dependencies & Execution Order, Notes (+3 more)
 
 ### Community 129 - "Community 129"
-Cohesion: 0.24
-Nodes (8): _build_standings(), ChampionshipDomainService, _points_for_position(), _to_response(), create_championship(), get_championship(), record_championship_race(), _service()
+Cohesion: 0.39
+Nodes (4): _build_standings(), ChampionshipDomainService, _points_for_position(), _to_response()
+
+### Community 130 - "Community 130"
+Cohesion: 0.46
+Nodes (7): _check_database(), _check_redis(), _check_storage(), _get_db_engine(), _get_http_client(), _get_redis_client(), health()
 
 ### Community 132 - "Community 132"
 Cohesion: 0.13
@@ -701,10 +707,6 @@ Nodes (8): Decisions required on Day 1, Design limit, Goal, One-sprint implement
 Cohesion: 0.38
 Nodes (9): create_avatar(), delete_avatar(), get_avatar(), get_job_status(), list_avatar_catalog(), list_avatars(), patch_avatar(), regenerate_avatar() (+1 more)
 
-### Community 139 - "Community 139"
-Cohesion: 0.19
-Nodes (5): AccountDomainService, TokenResponse, login(), refresh_tokens(), register()
-
 ### Community 141 - "Community 141"
 Cohesion: 0.25
 Nodes (8): Architectural Layers, code:block1 (Pages), code:block2 (Avatar Selection), code:block3 (Button), Components, Features, Pages, Shared UI
@@ -729,9 +731,9 @@ Nodes (7): Application Layer, Architectural Layers, code:block2 (Presentation), 
 Cohesion: 0.25
 Nodes (5): Execute the full avatar generation pipeline for a queued job., Execute the full avatar generation pipeline for a queued job., Execute the full avatar generation pipeline for a queued job., run_generation_job(), S3ObjectStorage
 
-### Community 149 - "Community 149"
-Cohesion: 0.13
-Nodes (4): ChampionshipRepository, ChildProfileRepository, Protocol, ObjectStorage
+### Community 151 - "Community 151"
+Cohesion: 0.50
+Nodes (3): get_account_repository(), get_current_account(), require_administrator()
 
 ### Community 152 - "Community 152"
 Cohesion: 0.29
@@ -982,24 +984,24 @@ Cohesion: 0.67
 Nodes (3): code:text (Generate fifty encouraging messages shown after answering in), code:json ([), Encouragement Messages
 
 ## Knowledge Gaps
-- **1521 isolated node(s):** `name`, `version`, `private`, `node`, `dev` (+1516 more)
+- **1525 isolated node(s):** `name`, `version`, `private`, `node`, `dev` (+1520 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **184 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **191 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `PermissionError` connect `Community 123` to `Community 0`, `Community 129`, `Community 2`, `Community 161`, `Community 1`, `Community 34`, `Community 8`, `Community 139`, `Community 12`, `Community 16`, `Community 22`, `Community 119`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
-- **Why does `get_config()` connect `Community 43` to `Community 34`, `Community 35`, `Community 36`, `Community 130`, `Community 137`, `Community 50`, `Community 148`, `Community 55`, `Community 28`, `Community 159`?**
-  _High betweenness centrality (0.011) - this node is a cross-community bridge._
+- **Why does `PermissionError` connect `Community 12` to `Community 0`, `Community 129`, `Community 2`, `Community 161`, `Community 1`, `Community 33`, `Community 34`, `Community 8`, `Community 139`, `Community 16`, `Community 22`, `Community 119`, `Community 151`, `Community 123`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Why does `_run_pipeline()` connect `Community 28` to `Community 10`, `Community 43`, `Community 148`, `Community 61`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Why does `APIClient` connect `Community 127` to `Community 26`, `Community 37`, `Community 6`, `Community 38`, `Community 13`, `Community 17`, `Community 117`, `Community 24`, `Community 122`, `Community 29`, `Community 30`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **Are the 27 inferred relationships involving `PermissionError` (e.g. with `_check_access()` and `get_player_achievements()`) actually correct?**
   _`PermissionError` has 27 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 23 inferred relationships involving `get_config()` (e.g. with `run_worker()` and `_seed_default_admin()`) actually correct?**
   _`get_config()` has 23 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `name`, `version`, `private` to the rest of the system?**
-  _1549 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _1553 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.08377896613190731 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08712121212121213 - nodes in this community are weakly interconnected._

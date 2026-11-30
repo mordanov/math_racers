@@ -420,13 +420,13 @@
     "semantic_hash": ""
   },
   "/Users/aleksandr/Local/web-projects/math-racers/frontend/src/pages/RaceScreenPage.test.tsx": {
-    "mtime": 1791838167.8820496,
-    "ast_hash": "360305b72ac49b2cdbe21c02221f9d11",
+    "mtime": 1796077777.4472656,
+    "ast_hash": "10ddabd7c75dc872853450d61276f536",
     "semantic_hash": ""
   },
   "/Users/aleksandr/Local/web-projects/math-racers/frontend/src/pages/RaceScreenPage.tsx": {
-    "mtime": 1791838167.983212,
-    "ast_hash": "9baebcaed41b17721f66f4b583493b14",
+    "mtime": 1796077835.2578473,
+    "ast_hash": "498385e7db7ae101dd106e48d04c6763",
     "semantic_hash": ""
   },
   "/Users/aleksandr/Local/web-projects/math-racers/frontend/src/pages/HomePage.tsx": {
@@ -470,9 +470,9 @@
     "semantic_hash": "e056115e57ef0cc96cd036321cefa006"
   },
   "/Users/aleksandr/Local/web-projects/math-racers/frontend/src/engine/math/index.ts": {
-    "mtime": 1786304535.083638,
-    "ast_hash": "94048b2a7bb7e60ac2dfb92832f4c848",
-    "semantic_hash": "94048b2a7bb7e60ac2dfb92832f4c848"
+    "mtime": 1796077748.836518,
+    "ast_hash": "737fc3f0b9517b03852dacdf87f0c3a7",
+    "semantic_hash": ""
   },
   "/Users/aleksandr/Local/web-projects/math-racers/frontend/src/engine/math/validator.ts": {
     "mtime": 1786304535.0850103,
@@ -1457,6 +1457,16 @@
   "/Users/aleksandr/Local/web-projects/math-racers/frontend/src/engine/race/problemTimeLimit.ts": {
     "mtime": 1791837740.5138714,
     "ast_hash": "9dec8ab23fc9d40aa4172122d7745477",
+    "semantic_hash": ""
+  },
+  "/Users/aleksandr/Local/web-projects/math-racers/frontend/src/engine/math/answerChoices.ts": {
+    "mtime": 1796077764.2085338,
+    "ast_hash": "d0373cbc60dae133612411b4c851617a",
+    "semantic_hash": ""
+  },
+  "/Users/aleksandr/Local/web-projects/math-racers/frontend/src/engine/math/answerChoices.test.ts": {
+    "mtime": 1796077748.8781767,
+    "ast_hash": "6b29563c6c57d208060fe5beb1f8e496",
     "semantic_hash": ""
   }
 }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useBlocker, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useRaceEngine } from '../engine/race/hooks/useRaceEngine';
+import { generateAnswerChoices } from '../engine/math/answerChoices';
 import { submitRaceAnswer } from '../engine/race/raceApi';
 import { MAX_TRACK_DISTANCE, OBSTACLE_COUNT } from '../engine/race/constants';
 import { PERSONALITIES } from '../engine/race/personalities';
@@ -192,77 +193,84 @@ function RaceScreen({
     });
   }, [state]); // intentionally omits stable refs: navigate, getSummary, routeState
 
-  const handleSubmit = useCallback(async (): Promise<void> => {
-    if (state !== 'RACING' || submittingAnswer || submissionInFlightRef.current) return;
-    const problem = problemSet?.problems[currentObstacle];
-    if (!problem) return;
-    const pendingAnswer =
-      pendingAnswerRef.current?.obstacleIndex === currentObstacle ? pendingAnswerRef.current : null;
-    const timedOut =
-      !pendingAnswer && config.mode !== 'training' && obstacleClockMs >= problemTimeLimitMs;
-    const submittedAnswer = timedOut ? '' : (pendingAnswer?.answer ?? answerInput);
-    if (timedOut) {
-      timedOutObstacleRef.current = currentObstacle;
-      setAnswerInput('');
-    } else if (!pendingAnswer) {
-      pendingAnswerRef.current = { obstacleIndex: currentObstacle, answer: submittedAnswer };
-    }
-    submissionInFlightRef.current = true;
-    setSubmittingAnswer(true);
-    setAnswerError(null);
-    try {
-      const serverAnswer = isOffline
-        ? null
-        : await submitRaceAnswer(raceId, currentObstacle, problem.operation, submittedAnswer);
-      const result = submitAnswer({
-        answer: submittedAnswer,
-        ...(serverAnswer
-          ? {
-              isCorrect: serverAnswer.is_correct,
-              responseTimeMs: serverAnswer.response_time_ms,
-            }
-          : {}),
-      });
-      if (result.isCorrect) {
-        playSfx('correct');
-        triggerAmbience('cheer');
-        playVoice('happy');
-      } else {
-        playSfx('incorrect');
-        playVoice('surprised');
+  const handleSubmit = useCallback(
+    async (answerOverride?: string): Promise<void> => {
+      if (state !== 'RACING' || submittingAnswer || submissionInFlightRef.current) return;
+      const problem = problemSet?.problems[currentObstacle];
+      if (!problem) return;
+      const pendingAnswer =
+        pendingAnswerRef.current?.obstacleIndex === currentObstacle
+          ? pendingAnswerRef.current
+          : null;
+      const timedOut =
+        !pendingAnswer && config.mode !== 'training' && obstacleClockMs >= problemTimeLimitMs;
+      const submittedAnswer = timedOut
+        ? ''
+        : (pendingAnswer?.answer ?? answerOverride ?? answerInput);
+      if (timedOut) {
+        timedOutObstacleRef.current = currentObstacle;
+        setAnswerInput('');
+      } else if (!pendingAnswer) {
+        pendingAnswerRef.current = { obstacleIndex: currentObstacle, answer: submittedAnswer };
       }
-      answeredObstacleRef.current = currentObstacle;
-      pendingAnswerRef.current = null;
-      setAnswerInput('');
-    } catch (error) {
-      if (
-        !timedOut &&
-        pendingAnswerRef.current?.obstacleIndex === currentObstacle &&
-        latestObstacleClockRef.current < problemTimeLimitMs
-      ) {
+      submissionInFlightRef.current = true;
+      setSubmittingAnswer(true);
+      setAnswerError(null);
+      try {
+        const serverAnswer = isOffline
+          ? null
+          : await submitRaceAnswer(raceId, currentObstacle, problem.operation, submittedAnswer);
+        const result = submitAnswer({
+          answer: submittedAnswer,
+          ...(serverAnswer
+            ? {
+                isCorrect: serverAnswer.is_correct,
+                responseTimeMs: serverAnswer.response_time_ms,
+              }
+            : {}),
+        });
+        if (result.isCorrect) {
+          playSfx('correct');
+          triggerAmbience('cheer');
+          playVoice('happy');
+        } else {
+          playSfx('incorrect');
+          playVoice('surprised');
+        }
+        answeredObstacleRef.current = currentObstacle;
         pendingAnswerRef.current = null;
+        setAnswerInput('');
+      } catch (error) {
+        if (
+          !timedOut &&
+          pendingAnswerRef.current?.obstacleIndex === currentObstacle &&
+          latestObstacleClockRef.current < problemTimeLimitMs
+        ) {
+          pendingAnswerRef.current = null;
+        }
+        setAnswerError('The answer could not be saved.');
+      } finally {
+        submissionInFlightRef.current = false;
+        setSubmittingAnswer(false);
       }
-      setAnswerError('The answer could not be saved.');
-    } finally {
-      submissionInFlightRef.current = false;
-      setSubmittingAnswer(false);
-    }
-  }, [
-    answerInput,
-    config.mode,
-    currentObstacle,
-    isOffline,
-    obstacleClockMs,
-    problemSet,
-    problemTimeLimitMs,
-    raceId,
-    state,
-    submitAnswer,
-    submittingAnswer,
-    playSfx,
-    playVoice,
-    triggerAmbience,
-  ]);
+    },
+    [
+      answerInput,
+      config.mode,
+      currentObstacle,
+      isOffline,
+      obstacleClockMs,
+      problemSet,
+      problemTimeLimitMs,
+      raceId,
+      state,
+      submitAnswer,
+      submittingAnswer,
+      playSfx,
+      playVoice,
+      triggerAmbience,
+    ],
+  );
 
   useEffect(() => {
     if (
@@ -501,48 +509,90 @@ function RaceScreen({
           >
             {problem.operand_a} {OP_SYMBOL[problem.operation] ?? '?'} {problem.operand_b} = ?
           </p>
-          <input
-            ref={inputRef}
-            type="number"
-            aria-label={t('What is {{first}} {{operator}} {{second}}?', {
-              first: problem.operand_a,
-              operator: OP_SYMBOL[problem.operation] ?? '?',
-              second: problem.operand_b,
-            })}
-            value={answerInput}
-            onChange={(e) => setAnswerInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') void handleSubmit();
-            }}
-            style={{
-              fontSize: 32,
-              width: 120,
-              textAlign: 'center',
-              border: `2px solid ${tokens.color.border}`,
-              borderRadius: tokens.radius.md,
-              padding: tokens.spacing.sm,
-            }}
-          />
-          <div style={{ marginTop: tokens.spacing.md }}>
-            <button
-              type="button"
-              onClick={() => void handleSubmit()}
-              disabled={submittingAnswer}
+          {problem.tier <= 2 ? (
+            <div
+              role="group"
+              aria-label={t('What is {{first}} {{operator}} {{second}}?', {
+                first: problem.operand_a,
+                operator: OP_SYMBOL[problem.operation] ?? '?',
+                second: problem.operand_b,
+              })}
               style={{
-                padding: `${tokens.spacing.sm}px ${tokens.spacing.lg}px`,
-                background: tokens.color.primary,
-                color: tokens.color.textOnPrimary,
-                borderRadius: tokens.radius.md,
-                border: 'none',
-                cursor: 'pointer',
-                fontSize: 18,
-                fontWeight: 700,
-                minHeight: tokens.touchTarget,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(2, 1fr)',
+                gap: tokens.spacing.sm,
+                maxWidth: 320,
+                margin: '0 auto',
               }}
             >
-              {t('Submit')}
-            </button>
-          </div>
+              {generateAnswerChoices(problem).map((choice) => (
+                <button
+                  key={choice}
+                  type="button"
+                  onClick={() => void handleSubmit(String(choice))}
+                  disabled={submittingAnswer}
+                  style={{
+                    padding: tokens.spacing.sm,
+                    background: tokens.color.primary,
+                    color: tokens.color.textOnPrimary,
+                    borderRadius: tokens.radius.md,
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontSize: 32,
+                    fontWeight: 800,
+                    minHeight: tokens.touchTarget,
+                  }}
+                >
+                  {choice}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <>
+              <input
+                ref={inputRef}
+                type="number"
+                aria-label={t('What is {{first}} {{operator}} {{second}}?', {
+                  first: problem.operand_a,
+                  operator: OP_SYMBOL[problem.operation] ?? '?',
+                  second: problem.operand_b,
+                })}
+                value={answerInput}
+                onChange={(e) => setAnswerInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') void handleSubmit();
+                }}
+                style={{
+                  fontSize: 32,
+                  width: 120,
+                  textAlign: 'center',
+                  border: `2px solid ${tokens.color.border}`,
+                  borderRadius: tokens.radius.md,
+                  padding: tokens.spacing.sm,
+                }}
+              />
+              <div style={{ marginTop: tokens.spacing.md }}>
+                <button
+                  type="button"
+                  onClick={() => void handleSubmit()}
+                  disabled={submittingAnswer}
+                  style={{
+                    padding: `${tokens.spacing.sm}px ${tokens.spacing.lg}px`,
+                    background: tokens.color.primary,
+                    color: tokens.color.textOnPrimary,
+                    borderRadius: tokens.radius.md,
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontSize: 18,
+                    fontWeight: 700,
+                    minHeight: tokens.touchTarget,
+                  }}
+                >
+                  {t('Submit')}
+                </button>
+              </div>
+            </>
+          )}
           {answerError && <p role="alert">{t(answerError)}</p>}
           <p
             style={{
