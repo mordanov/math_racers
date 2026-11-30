@@ -1,4 +1,4 @@
-import { render, screen, act, waitFor, fireEvent } from '@testing-library/react';
+import { render, screen, act, waitFor, fireEvent, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -35,9 +35,11 @@ const problem = {
   operand_a: 3,
   operand_b: 4,
   answer: 7,
-  tier: 1 as const,
+  tier: 3 as const,
   seed: 1,
 };
+
+const easyProblem = { ...problem, tier: 1 as const };
 
 const baseState: RaceEngineState = {
   state: 'IDLE',
@@ -234,6 +236,78 @@ describe('RaceScreenPage', () => {
     renderPage();
     await user.type(screen.getByRole('spinbutton'), '7');
     await user.keyboard('{Enter}');
+    await waitFor(() =>
+      expect(submitAnswer).toHaveBeenCalledWith({
+        answer: '7',
+        isCorrect: true,
+        responseTimeMs: 500,
+      }),
+    );
+    expect(raceApiModule.submitRaceAnswer).toHaveBeenCalledWith('r1', 0, 'addition', '7');
+  });
+
+  it('shows four answer choices instead of the input on tier 1', () => {
+    vi.mocked(useRaceEngineModule.useRaceEngine).mockReturnValue(
+      makeEngineReturn({
+        state: 'RACING',
+        currentObstacle: 0,
+        obstacleClockMs: 500,
+        runners: [
+          {
+            runnerId: 'player',
+            isHuman: true,
+            totalDistanceMetres: 0,
+            obstaclesCompleted: 0,
+            obstacleResults: [],
+            finishTime: null,
+          },
+        ],
+        problemSet: {
+          seed: 1,
+          tier: 1 as const,
+          count: 8,
+          problems: Array.from({ length: 8 }, () => easyProblem),
+        },
+      }),
+    );
+    renderPage();
+    expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Submit' })).not.toBeInTheDocument();
+    const group = screen.getByRole('group', { name: 'What is 3 + 4?' });
+    expect(within(group).getAllByRole('button')).toHaveLength(4);
+    expect(within(group).getByRole('button', { name: '7' })).toBeInTheDocument();
+  });
+
+  it('submits a tapped answer choice immediately', async () => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime.bind(vi) });
+    const submitAnswer = vi.fn().mockReturnValue({ isCorrect: true });
+    vi.mocked(useRaceEngineModule.useRaceEngine).mockReturnValue(
+      makeEngineReturn({
+        state: 'RACING',
+        currentObstacle: 0,
+        obstacleClockMs: 500,
+        runners: [
+          {
+            runnerId: 'player',
+            isHuman: true,
+            totalDistanceMetres: 0,
+            obstaclesCompleted: 0,
+            obstacleResults: [],
+            finishTime: null,
+          },
+        ],
+        problemSet: {
+          seed: 1,
+          tier: 1 as const,
+          count: 8,
+          problems: Array.from({ length: 8 }, () => easyProblem),
+        },
+        submitAnswer,
+      }),
+    );
+    renderPage();
+    const group = screen.getByRole('group', { name: 'What is 3 + 4?' });
+    await user.click(within(group).getByRole('button', { name: '7' }));
     await waitFor(() =>
       expect(submitAnswer).toHaveBeenCalledWith({
         answer: '7',
